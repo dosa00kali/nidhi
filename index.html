@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safar Saath Mein... ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital,wght@0,400;1,500&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff0f3;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Animation */
+        .bg-heart {
+            position: absolute;
+            color: var(--primary-pink);
+            opacity: 0.2;
+            animation: float 6s infinite linear;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            z-index: 1;
+            margin: 20px;
+            border: 1px solid #ffe5ec;
+        }
+
+        .main-gif {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #fff0f3;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #c9184a;
+            font-size: 2.5rem;
+            margin: 0 0 15px 0;
+        }
+
+        .poetry-box {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-color);
+            background: #fffafa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: left;
+            border-left: 4px solid var(--primary-pink);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .question {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yes-btn {
+            background: var(--primary-pink);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        #no-btn {
+            background: #eee;
+            color: #888;
+        }
+
+        .hidden { display: none; }
+
+        /* Scrollbar styling for the poem */
+        .poetry-box::-webkit-scrollbar { width: 5px; }
+        .poetry-box::-webkit-scrollbar-thumb { background: var(--soft-pink); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="content-box">
+            <img id="display-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIzemNueGZueXF4eXh4eXh4eXh4eXh4eXh4eXh4eXh4eXh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpN9S0/giphy.gif" class="main-gif">
+            <h1>Sunno... ❤️</h1>
+            
+            <div class="poetry-box">
+                tujhe mayus dekh man krta hai,<br>
+                tera haath thaamu aur tujhe iss duniya se kahin door le chalu,<br>
+                jahan uss ped ki daali se latka ek jhoola ho,<br>
+                ekk chota sa makaan aur ek aangan apna ho,<br>
+                aur wahin paas me dhimi aanch pe jalta ek chulha ho..<br><br>
+                
+                ghr ke kaam mai krunga aur zara haath tum batana,<br>
+                apni khushiyan teri jholi me dhar dunga mai,<br>
+                par apna gam tum mere sirhaane rkh kr jaana..<br><br>
+                
+                agar zindagi ki raah me kbhi ladkhadao tum,<br>
+                toh mai tumhari lathi banunga,<br>
+                aur kisi mod par bichhad jaau mai,<br>
+                toh mujhe awaaz dekr tum bulana..<br><br>
+                
+                sardi kbhi lage mujhe, tum dhoop ban jaana,<br>
+                aur tumhe dhoop sataye, toh mai chhaon bnn kr aaunga..<br>
+                sheher ki bhaagdaud se agar kbhi thak jaao tum...<br>
+                bas mujhe yaad kr lena..<br>
+                mai jo peeche chhut gya, woh tumhara gaon bnn kr aaunga..<br><br>
+                
+                toh yeh bacha hua safar chalo saath me nikaal dete hai...<br>
+                ladai jhagdon ki woh purani baaton ko mzaak me uchaal dete hai..<br>
+                tum bas baithna wahan aur mai tumhe jhula jhulaunga,<br>
+                jo peeche choot gya use bhool jaao,<br>
+                yeh bacha hua safar chalo saath me nikaal dete hain....
+            </div>
+
+            <p class="question">Chalein is safar par saath mein?</p>
+            
+            <div class="btn-group">
+                <button id="yes-btn" onclick="sayYes()">YES! 🥰</button>
+                <button id="no-btn" onmouseover="handleNoHover()" onclick="handleNoHover()">No 😢</button>
+            </div>
+        </div>
+
+        <div id="success-box" class="hidden">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y2czRhdW9id3I0ZzR0eXBtZ3Y4Z3Y4Z3Y4Z3Y4Z3Y4Z3Y4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiCi7W/giphy.gif" class="main-gif">
+            <h1 style="font-size: 3rem;">Hamesha! ❤️</h1>
+            <p>I promise to be your village, your shade, and your home.</p>
+        </div>
+    </div>
+
+    <script>
+        // Hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '🌸';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+
+        const noBtn = document.getElementById('no-btn');
+        const displayGif = document.getElementById('display-gif');
+        const cryingTeddy = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbm9pZzR0eXBtZ3Y4Z3Y4Z3Y4Z3Y4Z3Y4Z3Y4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/OPU6wUKARA8fycGRKH/giphy.gif";
+
+        function handleNoHover() {
+            displayGif.src = cryingTeddy;
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function sayYes() {
+            document.getElementById('content-box').classList.add('hidden');
+            document.getElementById('success-box').classList.remove('hidden');
+            
+            // Heart-shaped confetti
+            var count = 200;
+            var defaults = { origin: { y: 0.7 } };
+
+            function fire(particleRatio, opts) {
+              confetti(Object.assign({}, defaults, opts, {
+                particleCount: Math.floor(count * particleRatio)
+              }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+    </script>
+</body>
+</html>
